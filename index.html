@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDN 1 Karangmulyo</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    * { box-sizing: border-box; }
+    .font-heading { font-family: 'Playfair Display', Georgia, serif; }
+    .font-body { font-family: 'DM Sans', sans-serif; }
+    .hero-bg {
+      background: linear-gradient(135deg, #0c4a6e 0%, #075985 30%, #0369a1 60%, #0284c7 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 50%);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: #f8fafc;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .service-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    .cta-btn {
+      transition: all 0.3s ease;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(3,105,161,0.35);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade { animation: fadeUp 0.7s ease forwards; opacity: 0; }
+    .anim-d1 { animation-delay: 0.1s; }
+    .anim-d2 { animation-delay: 0.2s; }
+    .anim-d3 { animation-delay: 0.3s; }
+    .anim-d4 { animation-delay: 0.4s; }
+    .anim-d5 { animation-delay: 0.5s; }
+    .anim-d6 { animation-delay: 0.6s; }
+
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 50; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .modal-content {
+      background: white; border-radius: 16px; padding: 32px;
+      max-width: 520px; width: 90%; max-height: 85%;
+      overflow-y: auto; transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+    .modal-overlay.active .modal-content { transform: scale(1); }
+  </style>
+</head>
+<body class="h-full font-body" style="background:#f8fafc;">
+  <div id="app" class="w-full h-full overflow-auto">
+
+    <!-- Navbar -->
+    <nav id="navbar" style="background:#0c4a6e;" class="w-full px-6 py-4 flex items-center justify-between relative z-10">
+      <div class="flex items-center gap-3">
+        <div style="background:#f59e0b;" class="w-10 h-10 rounded-full flex items-center justify-center">
+          <span class="text-white font-bold text-lg">S</span>
+        </div>
+        <div>
+          <h1 id="nav-title" class="font-heading text-white font-bold text-lg leading-tight">SDN 1 KARANGMULYO</h1>
+          <p class="text-sky-200 text-xs">Kabupaten Banyuwangi</p>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#hero" class="text-sky-100 hover:text-white text-sm font-medium transition-colors">Beranda</a>
+        <a href="#layanan" class="text-sky-100 hover:text-white text-sm font-medium transition-colors">Layanan</a>
+        <a href="#kontak" class="text-sky-100 hover:text-white text-sm font-medium transition-colors">Kontak</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero" class="hero-bg w-full px-6 py-20 md:py-28 text-center relative">
+      <div class="relative z-10 max-w-3xl mx-auto">
+        <div class="anim-fade anim-d1 inline-block mb-4 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase" style="background:rgba(245,158,11,0.2);color:#fbbf24;">
+          Selamat Datang
+        </div>
+        <h2 id="hero-title" class="anim-fade anim-d2 font-heading text-white text-3xl md:text-5xl font-800 leading-tight mb-5">
+          SDN 1 KARANGMULYO<br>KABUPATEN BANYUWANGI
+        </h2>
+        <p id="hero-sub" class="anim-fade anim-d3 text-sky-100 text-base md:text-lg max-w-xl mx-auto mb-8 leading-relaxed">
+          Membentuk Generasi Cerdas, Berkarakter, dan Berprestasi untuk Masa Depan Bangsa
+        </p>
+        <a href="#layanan" class="anim-fade anim-d4 cta-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm text-white" style="background:#f59e0b;">
+          <i data-lucide="arrow-down" style="width:18px;height:18px;"></i> Lihat Layanan
+        </a>
+      </div>
+    </section>
+
+    <!-- Layanan -->
+    <section id="layanan" class="w-full px-6 py-16 md:py-20">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+          <p class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:#0369a1;">Pelayanan Sekolah</p>
+          <h3 id="service-title" class="font-heading text-2xl md:text-3xl font-bold" style="color:#0c4a6e;">Layanan Kami</h3>
+          <div class="w-16 h-1 mx-auto mt-3 rounded-full" style="background:#f59e0b;"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="service-grid">
+
+          <!-- Legalisir Ijazah -->
+          <div class="service-card bg-white rounded-2xl p-6 border border-slate-100 cursor-pointer" onclick="openModal('legalisir')">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:#dbeafe;">
+              <i data-lucide="file-check" style="width:24px;height:24px;color:#0369a1;"></i>
+            </div>
+            <h4 class="font-heading font-bold text-lg mb-2" style="color:#0c4a6e;">Legalisir Ijazah</h4>
+            <p class="text-slate-500 text-sm mb-4 leading-relaxed">Layanan legalisir ijazah resmi dari SDN 1 Karangmulyo secara cepat dan mudah.</p>
+            <button class="cta-btn flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-semibold" style="background:#0369a1;">
+              <i data-lucide="external-link" style="width:14px;height:14px;"></i> Ajukan Sekarang
+            </button>
+          </div>
+
+          <!-- Mutasi -->
+          <div class="service-card bg-white rounded-2xl p-6 border border-slate-100 cursor-pointer" onclick="openModal('mutasi')">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:#fef3c7;">
+              <i data-lucide="repeat" style="width:24px;height:24px;color:#d97706;"></i>
+            </div>
+            <h4 class="font-heading font-bold text-lg mb-2" style="color:#0c4a6e;">Pengajuan Mutasi</h4>
+            <p class="text-slate-500 text-sm mb-4 leading-relaxed">Ajukan mutasi siswa masuk atau keluar dengan proses yang terstruktur.</p>
+            <button class="cta-btn flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-semibold" style="background:#d97706;">
+              <i data-lucide="external-link" style="width:14px;height:14px;"></i> Ajukan Sekarang
+            </button>
+          </div>
+
+          <!-- Izin -->
+          <div class="service-card bg-white rounded-2xl p-6 border border-slate-100 cursor-pointer" onclick="openModal('izin')">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:#dcfce7;">
+              <i data-lucide="calendar-x" style="width:24px;height:24px;color:#16a34a;"></i>
+            </div>
+            <h4 class="font-heading font-bold text-lg mb-2" style="color:#0c4a6e;">Pengajuan Tidak Masuk</h4>
+            <p class="text-slate-500 text-sm mb-4 leading-relaxed">Formulir pengajuan izin tidak masuk sekolah untuk siswa.</p>
+            <button class="cta-btn flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-semibold" style="background:#16a34a;">
+              <i data-lucide="external-link" style="width:14px;height:14px;"></i> Ajukan Sekarang
+            </button>
+          </div>
+
+          <!-- Saran & Kritik -->
+          <div class="service-card bg-white rounded-2xl p-6 border border-slate-100 cursor-pointer" onclick="openModal('saran')">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:#fce7f3;">
+              <i data-lucide="message-square" style="width:24px;height:24px;color:#db2777;"></i>
+            </div>
+            <h4 class="font-heading font-bold text-lg mb-2" style="color:#0c4a6e;">Saran &amp; Kritik</h4>
+            <p class="text-slate-500 text-sm mb-4 leading-relaxed">Sampaikan masukan untuk peningkatan kualitas pendidikan kami.</p>
+            <button class="cta-btn flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-semibold" style="background:#db2777;">
+              <i data-lucide="external-link" style="width:14px;height:14px;"></i> Kirim Masukan
+            </button>
+          </div>
+
+          <!-- SPMB -->
+          <div class="service-card bg-white rounded-2xl p-6 border border-slate-100 cursor-pointer" onclick="openModal('spmb')">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:#ede9fe;">
+              <i data-lucide="graduation-cap" style="width:24px;height:24px;color:#7c3aed;"></i>
+            </div>
+            <h4 class="font-heading font-bold text-lg mb-2" style="color:#0c4a6e;">Informasi SPMB 2026/2027</h4>
+            <p class="text-slate-500 text-sm mb-4 leading-relaxed">Informasi pendaftaran peserta didik baru tahun ajaran 2026/2027.</p>
+            <button class="cta-btn flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-semibold" style="background:#7c3aed;">
+              <i data-lucide="external-link" style="width:14px;height:14px;"></i> Lihat Info
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="w-full px-6 py-14" style="background:#0c4a6e;">
+      <div class="max-w-4xl mx-auto text-center">
+        <h3 class="font-heading text-white text-2xl font-bold mb-3">Hubungi Kami</h3>
+        <p class="text-sky-200 text-sm mb-6">SDN 1 Karangmulyo, Kecamatan Tegalsari, Kabupaten Banyuwangi, Jawa Timur</p>
+        <div class="flex flex-wrap justify-center gap-6 text-sky-100 text-sm">
+          <span class="flex items-center gap-2"><i data-lucide="phone" style="width:16px;height:16px;"></i> (0333) 000-000</span>
+          <span class="flex items-center gap-2"><i data-lucide="mail" style="width:16px;height:16px;"></i> sdn1karangmulyo@gmail.com</span>
+        </div>
+        <div class="mt-6 text-sky-300 text-xs">
+          © 2025 SDN 1 Karangmulyo. Hak Cipta Dilindungi.
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal-content">
+      <div class="flex items-center justify-between mb-5">
+        <h4 id="modal-title" class="font-heading font-bold text-xl" style="color:#0c4a6e;"></h4>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100 transition-colors">
+          <i data-lucide="x" style="width:20px;height:20px;color:#64748b;"></i>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    const modalData = {
+      legalisir: {
+        title: 'Legalisir Ijazah',
+        body: `
+          <form onsubmit="submitForm(event, 'legalisir')" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Nama Siswa</label>
+              <input name="nama_siswa" type="text" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300" placeholder="Nama lengkap" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Kelas</label>
+              <select name="kelas" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300" required>
+                <option value="">Pilih Kelas</option>
+                <option value="1">Kelas 1</option>
+                <option value="2">Kelas 2</option>
+                <option value="3">Kelas 3</option>
+                <option value="4">Kelas 4</option>
+                <option value="5">Kelas 5</option>
+                <option value="6">Kelas 6</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Jumlah Legalisir</label>
+              <input name="jumlah_legalisir" type="number" min="1" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300" placeholder="Berapa lembar?" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Nomor Telepon</label>
+              <input name="nomor_telepon" type="tel" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300" placeholder="08xx-xxxx-xxxx" required>
+            </div>
+            <button type="submit" class="cta-btn w-full px-6 py-2.5 rounded-full text-white text-sm font-semibold" style="background:#0369a1;">Ajukan Permohonan</button>
+            <div id="legalisir-success" class="hidden text-green-600 text-sm font-medium flex items-center gap-2">
+              ✓ Permohonan telah diterima!
+            </div>
+          </form>
+        `
+      },
+      mutasi: {
+        title: 'Pengajuan Mutasi',
+        body: `
+          <form onsubmit="submitForm(event, 'mutasi')" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Nama Siswa</label>
+              <input name="nama_siswa" type="text" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300" placeholder="Nama lengkap" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Kelas Saat Ini</label>
+              <select name="kelas_saat_ini" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300" required>
+                <option value="">Pilih Kelas</option>
+                <option value="1">Kelas 1</option>
+                <option value="2">Kelas 2</option>
+                <option value="3">Kelas 3</option>
+                <option value="4">Kelas 4</option>
+                <option value="5">Kelas 5</option>
+                <option value="6">Kelas 6</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Jenis Mutasi</label>
+              <select name="jenis_mutasi" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300" required>
+                <option value="">Pilih Jenis</option>
+                <option value="masuk">Mutasi Masuk</option>
+                <option value="keluar">Mutasi Keluar</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Alasan Mutasi</label>
+              <textarea name="alasan_mutasi" rows="3" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300 resize-none" placeholder="Jelaskan alasan mutasi..." required></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Nomor Telepon</label>
+              <input name="nomor_telepon" type="tel" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300" placeholder="08xx-xxxx-xxxx" required>
+            </div>
+            <button type="submit" class="cta-btn w-full px-6 py-2.5 rounded-full text-white text-sm font-semibold" style="background:#d97706;">Ajukan Mutasi</button>
+            <div id="mutasi-success" class="hidden text-green-600 text-sm font-medium">
+              ✓ Permohonan mutasi telah diterima!
+            </div>
+          </form>
+        `
+      },
+      izin: {
+        title: 'Pengajuan Tidak Masuk Sekolah',
+        body: `
+          <form onsubmit="submitForm(event, 'izin')" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Nama Siswa</label>
+              <input name="nama_siswa" type="text" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300" placeholder="Nama lengkap" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Kelas</label>
+              <select name="kelas" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300" required>
+                <option value="">Pilih Kelas</option>
+                <option value="1">Kelas 1</option>
+                <option value="2">Kelas 2</option>
+                <option value="3">Kelas 3</option>
+                <option value="4">Kelas 4</option>
+                <option value="5">Kelas 5</option>
+                <option value="6">Kelas 6</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Tanggal Tidak Masuk</label>
+              <input name="tanggal_tidak_masuk" type="date" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Alasan Tidak Masuk</label>
+              <select name="alasan_tidak_masuk" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300" required>
+                <option value="">Pilih Alasan</option>
+                <option value="sakit">Sakit</option>
+                <option value="acara_keluarga">Acara Keluarga</option>
+                <option value="keperluan_keluarga">Keperluan Keluarga</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Keterangan Tambahan</label>
+              <textarea name="keterangan_tambahan" rows="3" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300 resize-none" placeholder="Penjelasan singkat..."></textarea>
+            </div>
+            <button type="submit" class="cta-btn w-full px-6 py-2.5 rounded-full text-white text-sm font-semibold" style="background:#16a34a;">Ajukan Izin</button>
+            <div id="izin-success" class="hidden text-green-600 text-sm font-medium">
+              ✓ Pengajuan izin telah diterima!
+            </div>
+          </form>
+        `
+      },
+      saran: {
+        title: 'Saran & Kritik',
+        body: `
+          <form onsubmit="submitForm(event, 'saran')" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Nama (Opsional)</label>
+              <input name="nama" type="text" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300" placeholder="Nama Anda (boleh anonim)">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Kategori</label>
+              <select name="kategori" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300" required>
+                <option value="">Pilih Kategori</option>
+                <option value="fasilitas">Fasilitas</option>
+                <option value="pengajaran">Pengajaran</option>
+                <option value="administrasi">Administrasi</option>
+                <option value="lingkungan">Lingkungan Sekolah</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Saran / Kritik</label>
+              <textarea name="isi_saran" rows="4" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300 resize-none" placeholder="Tulis saran atau kritik Anda di sini..." required></textarea>
+            </div>
+            <button type="submit" class="cta-btn w-full px-6 py-2.5 rounded-full text-white text-sm font-semibold" style="background:#db2777;">Kirim Masukan</button>
+            <div id="saran-success" class="hidden text-green-600 text-sm font-medium">
+              ✓ Masukan Anda telah diterima. Terima kasih!
+            </div>
+          </form>
+        `
+      },
+      spmb: {
+        title: 'Informasi SPMB 2026/2027',
+        body: `
+          <div class="space-y-5">
+            <div class="rounded-xl p-4" style="background:#ede9fe;">
+              <p class="text-sm font-semibold text-purple-800 mb-1">Tahun Ajaran 2026/2027</p>
+              <p class="text-sm text-purple-700">Penerimaan Peserta Didik Baru SDN 1 Karangmulyo</p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex gap-3 items-start">
+                <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background:#7c3aed;"></div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-700">Persyaratan Umum</p>
+                  <p class="text-sm text-slate-500">Berusia 6–7 tahun per 1 Juli 2026, berdomisili di wilayah setempat.</p>
+                </div>
+              </div>
+              <div class="flex gap-3 items-start">
+                <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background:#7c3aed;"></div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-700">Dokumen yang Diperlukan</p>
+                  <p class="text-sm text-slate-500">Akta kelahiran, Kartu Keluarga, KTP orang tua, dan pas foto terbaru.</p>
+                </div>
+              </div>
+              <div class="flex gap-3 items-start">
+                <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background:#7c3aed;"></div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-700">Jadwal Pendaftaran</p>
+                  <p class="text-sm text-slate-500">Informasi jadwal lengkap akan diumumkan melalui papan pengumuman sekolah.</p>
+                </div>
+              </div>
+              <div class="flex gap-3 items-start">
+                <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background:#7c3aed;"></div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-700">Informasi Lebih Lanjut</p>
+                  <p class="text-sm text-slate-500">Hubungi sekolah di (0333) 000-000 atau datang langsung ke kantor tata usaha.</p>
+                </div>
+              </div>
+            </div>
+            <button onclick="closeModal()" class="cta-btn w-full px-6 py-2.5 rounded-full text-white text-sm font-semibold" style="background:#7c3aed;">Tutup</button>
+          </div>
+        `
+      }
+    };
+
+    function openModal(type) {
+      const data = modalData[type];
+      if (!data) return;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-body').innerHTML = data.body;
+      document.getElementById('modal').classList.add('active');
+      // Re-initialize lucide icons inside modal
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+
+    function submitForm(event, type) {
+      event.preventDefault();
+      const successEl = document.getElementById(type + '-success');
+      if (successEl) {
+        successEl.classList.remove('hidden');
+        event.target.querySelectorAll('input, select, textarea, button[type="submit"]').forEach(el => el.disabled = true);
+      }
+    }
+
+    // Initialize icons on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
